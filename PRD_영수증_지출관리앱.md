@@ -107,10 +107,10 @@
 
 | 항목 | 내용 |
 |------|------|
-| LLM 모델 | Upstage document-digitization-vision |
-| 입력 | Base64 인코딩된 이미지 |
+| LLM 모델 | Upstage Document OCR (`ocr` 모델) |
+| 입력 | multipart/form-data 파일 업로드 |
 | 출력 | 구조화 JSON (아래 스키마 참조) |
-| 오케스트레이션 | LangChain Chain + OutputParser |
+| 오케스트레이션 | LangChain Chain + OutputParser (`langchain-upstage 0.7+`) |
 
 **추출 필드**:
 
@@ -798,8 +798,10 @@ module.exports = {
 | 스타일링 | TailwindCSS | v3+ |
 | HTTP 클라이언트 | Axios | v1+ |
 | 백엔드 | Python FastAPI | v0.111+ |
-| LLM 오케스트레이션 | LangChain | v0.2+ |
-| OCR LLM | Upstage document-digitization-vision | - |
+| LLM 오케스트레이션 | LangChain | v1.2+ |
+| LangChain Core | langchain-core | v1.3+ |
+| Upstage 연동 | langchain-upstage | v0.7+ |
+| OCR 모델 | Upstage Document OCR (`ocr`) | - |
 | 이미지 처리 | Pillow / pdf2image | - |
 | 데이터 저장 | JSON 파일 | DB 미사용 |
 | 배포 | Vercel | - |
@@ -901,14 +903,14 @@ receipt-tracker/
 
 | 기술 | 조사 시점 | 조사 프롬프트 예시 |
 |------|-----------|-----------------|
-| `langchain-upstage` | Phase 2 시작 전 | `"langchain-upstage의 ChatUpstage로 이미지를 Vision LLM에 전달하는 최신 방법을 use context7로 찾아줘"` |
+| `langchain-upstage` | Phase 2 시작 전 | `"langchain-upstage 0.7+ ChatUpstage로 Document OCR API를 호출하는 최신 방법을 use context7로 찾아줘"` |
 | `pdf2image` | Phase 2 시작 전 | `"pdf2image로 PDF를 이미지로 변환할 때 Vercel 서버리스 환경에서 주의할 점이 있어?"` |
 | `Vercel Python 서버리스` | Phase 8 시작 전 | `"FastAPI를 Vercel 서버리스로 배포할 때 Mangum 없이 동작하는지, 현재 권장 방법을 찾아줘"` |
 | `Vite 환경변수 주입` | Phase 4 시작 전 | `"Vite에서 VITE_ 접두사 환경변수를 프로덕션 빌드에 주입하는 방법을 확인해줘"` |
 
 **조사 후 확인할 것:**
-- [ ] 공식 문서 또는 최신 예제 코드에서 동작 확인
-- [ ] 현재 사용 버전(`requirements.txt`, `package.json`)과 호환 여부 확인
+- [x] 공식 문서 또는 최신 예제 코드에서 동작 확인
+- [x] 현재 사용 버전(`requirements.txt`, `package.json`)과 호환 여부 확인
 - [ ] Vercel 서버리스 환경에서의 제약사항 확인
 
 ---
@@ -978,17 +980,18 @@ receipt-tracker/
 fastapi==0.111.0
 uvicorn[standard]==0.29.0
 python-multipart==0.0.9
-langchain==0.2.0
-langchain-upstage==0.1.0
-pillow==10.3.0
+langchain==1.2.17
+langchain-core==1.3.3
+langchain-upstage==0.7.7
+pillow==11.2.1
 pdf2image==1.17.0
 python-dotenv==1.0.1
 ```
 
 #### 완료 기준
-- [ ] `uvicorn backend.main:app --reload` 실행 시 FastAPI 서버가 정상 기동된다
-- [ ] `http://localhost:8000/docs` Swagger UI가 열린다
-- [ ] `.env` 파일이 `.gitignore`에 포함되어 있다
+- [x] `uvicorn backend.main:app --reload` 실행 시 FastAPI 서버가 정상 기동된다
+- [x] `http://localhost:8000/docs` Swagger UI가 열린다
+- [x] `.env` 파일이 `.gitignore`에 포함되어 있다
 
 ---
 
@@ -1280,5 +1283,5 @@ export default api
 
 ---
 
-*Receipt Expense Tracker | PRD v1.3 | 본 문서는 프로그램 개요서 v1.0 기반으로 작성되었습니다.*
-*v1.1: 화면 디자인 & 스타일 가이드(섹션 10) 추가 | v1.2: 개발 일정 Phase별 세분화(섹션 13) 추가 | v1.3: 바이브 코딩 3원칙 적용(섹션 13) 추가*
+*Receipt Expense Tracker | PRD v1.4 | 본 문서는 프로그램 개요서 v1.0 기반으로 작성되었습니다.*
+*v1.1: 화면 디자인 & 스타일 가이드(섹션 10) 추가 | v1.2: 개발 일정 Phase별 세분화(섹션 13) 추가 | v1.3: 바이브 코딩 3원칙 적용(섹션 13) 추가 | v1.4: LangChain v1.2+, langchain-upstage v0.7+, langchain-core v1.3+으로 버전 업데이트*
